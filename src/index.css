@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100dvh;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #15161d 0%, #0a0a0c 60%, #050507 100%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Disable iOS double-tap zoom */
+button {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Mega timer digits use tabular figures */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'ss01' 1;
+}
+
+/* ---------- Reusable Components ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent-green text-ink-950 shadow-glow hover:brightness-110;
+  }
+  .btn-danger {
+    @apply btn bg-accent-red text-white shadow-glow-red hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn bg-ink-800/80 text-white ring-1 ring-white/5 hover:bg-ink-700;
+  }
+  .btn-outline {
+    @apply btn bg-transparent text-white ring-2 ring-white/10 hover:bg-white/5;
+  }
+
+  .card {
+    @apply rounded-3xl bg-ink-850/80 ring-1 ring-white/5 backdrop-blur-xl shadow-soft;
+  }
+
+  .pad-safe-top { padding-top: max(1rem, var(--safe-top)); }
+  .pad-safe-bottom { padding-bottom: max(1rem, var(--safe-bottom)); }
+}
+
+/* ---------- Custom range slider ---------- */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, #22d36b var(--val, 50%), #2a2b36 var(--val, 50%));
+  border-radius: 999px;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: #fff;
+  margin-top: -8px;
+  box-shadow: 0 0 0 4px rgba(34, 211, 107, 0.25);
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  background: #2a2b36;
+  border-radius: 999px;
+}
+input[type='range']::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: none;
+  box-shadow: 0 0 0 4px rgba(34, 211, 107, 0.25);
+}
+
+/* ---------- Number input cleanup ---------- */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ---------- Scrollbar polish ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2a2b36; border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Subtle background grid ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(800px 500px at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* ---------- Final 10s pulse ---------- */
+@keyframes finalPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.25); }
+}
+.final-pulse {
+  animation: finalPulse 0.8s ease-in-out infinite;
+}
+
+/* ---------- Fullscreen helpers ---------- */
+.fullscreen-cover {
+  position: fixed;
+  inset: 0;
+  background: #050507;
+  z-index: 50;
+}
