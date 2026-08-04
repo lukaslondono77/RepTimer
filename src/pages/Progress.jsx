@@ -50,55 +50,36 @@ export default function ProgressPage() {
       .sort((a, b) => a.date - b.date);
   }, [logs, exercise]);
 
-  // Group logs by date (day) to calculate the chart points
+  // Map individual logs (sets) chronologically for the chart points
   const chartData = useMemo(() => {
-    const groups = {};
-    exerciseLogs.forEach((log) => {
-      // Get local date string YYYY-MM-DD
-      const dateStr = new Date(log.date).toISOString().split('T')[0];
-      if (!groups[dateStr]) {
-        groups[dateStr] = [];
-      }
-      groups[dateStr].push(log);
+    const dayCounts = {};
+    return exerciseLogs.map((log) => {
+      const dateObj = new Date(log.date);
+      // Grouping date string key for set numbering (e.g. "2026-08-04")
+      const yyyy = dateObj.getFullYear();
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const dateKey = `${yyyy}-${mm}-${dd}`;
+
+      dayCounts[dateKey] = (dayCounts[dateKey] || 0) + 1;
+      const setNum = dayCounts[dateKey];
+      
+      const w = parseFloat(log.weight) || 0;
+      const r = parseInt(log.reps, 10) || 0;
+      const oneRm = r === 1 ? w : w * (1 + r / 30);
+      const vol = w * r;
+
+      const dateStr = dateObj.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' });
+      return {
+        dateStr,
+        label: `${dateStr} (S${setNum})`,
+        rawDate: log.date,
+        '1rm': Math.round(oneRm * 10) / 10,
+        weight: w,
+        volume: vol,
+        bestSet: { ...log, w, r, oneRm, vol }
+      };
     });
-
-    return Object.keys(groups)
-      .sort()
-      .map((dateStr) => {
-        const items = groups[dateStr];
-        const dateObj = new Date(dateStr + 'T00:00:00');
-        
-        // Calculate metrics
-        const calculatedPoints = items.map((item) => {
-          const w = parseFloat(item.weight) || 0;
-          const r = parseInt(item.reps, 10) || 0;
-          const oneRm = r === 1 ? w : w * (1 + r / 30);
-          const vol = w * r;
-          return { ...item, oneRm, vol, w, r };
-        });
-
-        // For 1RM: best single 1RM of the day
-        const max1RM = Math.max(...calculatedPoints.map((p) => p.oneRm), 0);
-        // For Max Weight: max weight of the day
-        const maxWeight = Math.max(...calculatedPoints.map((p) => p.w), 0);
-        // For Volume: total sum of work volume of the day
-        const totalVolume = calculatedPoints.reduce((acc, p) => acc + p.vol, 0);
-
-        // Find the best set of the day to show in tooltip (based on highest 1RM)
-        const bestSet = calculatedPoints.reduce((best, cur) => 
-          cur.oneRm > (best?.oneRm || 0) ? cur : best
-        , calculatedPoints[0]);
-
-        return {
-          dateStr,
-          label: dateObj.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' }),
-          rawDate: dateObj.getTime(),
-          '1rm': Math.round(max1RM * 10) / 10,
-          weight: maxWeight,
-          volume: totalVolume,
-          bestSet
-        };
-      });
   }, [exerciseLogs]);
 
   // Form submission handler
@@ -312,7 +293,7 @@ export default function ProgressPage() {
               </div>
             ) : chartData.length === 1 ? (
               <div className="text-center p-4 w-full flex flex-col justify-between h-full">
-                <span className="text-[10px] text-white/30 uppercase tracking-widest mt-2">Un solo registro</span>
+                <span className="text-[10px] text-white/30 uppercase tracking-widest mt-2">Una sola serie</span>
                 <div className="my-auto">
                   <div className="text-2xl font-black text-accent-green font-display">
                     {chartData[0][metric]}
@@ -321,10 +302,10 @@ export default function ProgressPage() {
                     </span>
                   </div>
                   <div className="text-xs text-white/40 mt-1">
-                    Set: {chartData[0].bestSet.weight}kg × {chartData[0].bestSet.reps} reps
+                    Serie: {chartData[0].bestSet.weight}kg × {chartData[0].bestSet.reps} reps
                   </div>
                 </div>
-                <span className="text-[9px] text-white/25 mb-1">Añade más días para ver la línea de tendencia</span>
+                <span className="text-[9px] text-white/25 mb-1">Añade más series para ver la línea de tendencia</span>
               </div>
             ) : (
               <>
