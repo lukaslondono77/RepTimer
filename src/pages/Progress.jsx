@@ -43,11 +43,21 @@ export default function ProgressPage() {
     return Array.from(new Set(all));
   }, [logs]);
 
-  // Filter logs for the selected exercise, sorted chronologically
+  // Filter logs for the selected exercise, sorted chronologically.
+  // If dates are identical (e.g. logged on the same day),
+  // sort by their creation order in the logs array (originalIdx descending since logs is unshifted/newest-first).
   const exerciseLogs = useMemo(() => {
-    return logs
-      .filter((l) => l.exerciseName.toLowerCase() === exercise.toLowerCase())
-      .sort((a, b) => a.date - b.date);
+    const indexed = logs
+      .map((log, idx) => ({ log, originalIdx: idx }))
+      .filter((item) => item.log.exerciseName.toLowerCase() === exercise.toLowerCase());
+
+    indexed.sort((a, b) => {
+      const dateDiff = a.log.date - b.log.date;
+      if (dateDiff !== 0) return dateDiff;
+      return b.originalIdx - a.originalIdx;
+    });
+
+    return indexed.map((item) => item.log);
   }, [logs, exercise]);
 
   // Map individual logs (sets) chronologically for the chart points
