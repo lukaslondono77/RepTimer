@@ -5,6 +5,7 @@ import NavBar from './components/NavBar.jsx';
 const Landing = lazy(() => import('./pages/Landing.jsx'));
 const Timer = lazy(() => import('./pages/Timer.jsx'));
 const Routines = lazy(() => import('./pages/Routines.jsx'));
+const Progress = lazy(() => import('./pages/Progress.jsx'));
 const Settings = lazy(() => import('./pages/Settings.jsx'));
 
 function PageFallback() {
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/timer" element={<Timer />} />
           <Route path="/routines" element={<Routines />} />
+          <Route path="/progress" element={<Progress />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

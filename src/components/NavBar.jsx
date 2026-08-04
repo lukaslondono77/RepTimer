@@ -4,6 +4,7 @@ const items = [
   { to: '/', label: 'Inicio', icon: HomeIcon },
   { to: '/timer', label: 'Timer', icon: TimerIcon },
   { to: '/routines', label: 'Rutinas', icon: ListIcon },
+  { to: '/progress', label: 'Progreso', icon: ProgressIcon },
   { to: '/settings', label: 'Ajustes', icon: GearIcon }
 ];
 
@@ -17,14 +18,14 @@ export default function NavBar() {
       className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md pad-safe-bottom"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="mx-3 mb-2 flex items-center justify-around rounded-3xl border border-white/5 bg-ink-900/85 px-2 py-2 shadow-soft backdrop-blur-xl">
+      <div className="mx-3 mb-2 flex items-center justify-around rounded-3xl border border-white/5 bg-ink-900/85 px-1 py-2 shadow-soft backdrop-blur-xl">
         {items.map((it) => (
           <NavLink
             key={it.to}
             to={it.to}
             end={it.to === '/'}
             className={({ isActive }) =>
-              `flex min-w-[56px] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-semibold uppercase tracking-widest transition-all ${
+              `flex min-w-[52px] flex-col items-center gap-1 rounded-2xl px-2.5 py-2 text-[9px] font-semibold uppercase tracking-wider transition-all ${
                 isActive
                   ? 'bg-accent-green/15 text-accent-green'
                   : 'text-white/55 hover:text-white'
@@ -61,6 +62,15 @@ function ListIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M4 6h16M4 12h16M4 18h10" />
+    </svg>
+  );
+}
+function ProgressIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
     </svg>
   );
 }

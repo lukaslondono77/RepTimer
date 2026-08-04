@@ -60,6 +60,10 @@ export default function TimerPage() {
   const [fullscreen, setFullscreen] = useState(false);
 
   const [history, setHistory] = useLocalStorage(HISTORY_KEY, []);
+  const [strengthLogs, setStrengthLogs] = useLocalStorage('reptimer:strength_logs:v1', []);
+  const [lastWeight, setLastWeight] = useLocalStorage('reptimer:last_weight:v1', 40);
+  const [lastReps, setLastReps] = useLocalStorage('reptimer:last_reps:v1', 8);
+  const [showLogSuccess, setShowLogSuccess] = useState(false);
 
   const stopwatch = useStopwatch();
 
@@ -303,6 +307,97 @@ export default function TimerPage() {
                 onDecrement={() => setRound((r) => Math.max(1, r - 1))}
                 onReset={() => setRound(1)}
               />
+            </div>
+
+            {/* Quick Set Logger */}
+            <div className="card mb-4 p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
+                  Registrar Serie de Fuerza
+                </span>
+                <AnimatePresence>
+                  {showLogSuccess && (
+                    <motion.span
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="text-xs font-bold text-accent-green"
+                    >
+                      ¡Registrado! 🚀
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </div>
+              <div className="grid grid-cols-2 gap-3 mb-3">
+                {/* Weight Control */}
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] text-white/60 font-semibold text-center">Peso (kg)</span>
+                  <div className="flex items-center justify-between bg-ink-900 rounded-xl p-1 border border-white/5">
+                    <button
+                      onClick={() => setLastWeight((w) => Math.max(0, Math.round((w - 2.5) * 10) / 10))}
+                      className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold flex items-center justify-center text-white"
+                      type="button"
+                    >
+                      -2.5
+                    </button>
+                    <span className="text-sm font-extrabold text-white tabular">
+                      {lastWeight}
+                    </span>
+                    <button
+                      onClick={() => setLastWeight((w) => Math.round((w + 2.5) * 10) / 10)}
+                      className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold flex items-center justify-center text-white"
+                      type="button"
+                    >
+                      +2.5
+                    </button>
+                  </div>
+                </div>
+                {/* Reps Control */}
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] text-white/60 font-semibold text-center">Repeticiones</span>
+                  <div className="flex items-center justify-between bg-ink-900 rounded-xl p-1 border border-white/5">
+                    <button
+                      onClick={() => setLastReps((r) => Math.max(1, r - 1))}
+                      className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold flex items-center justify-center text-white"
+                      type="button"
+                    >
+                      -1
+                    </button>
+                    <span className="text-sm font-extrabold text-white tabular">
+                      {lastReps}
+                    </span>
+                    <button
+                      onClick={() => setLastReps((r) => r + 1)}
+                      className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold flex items-center justify-center text-white"
+                      type="button"
+                    >
+                      +1
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (!exerciseName.trim()) {
+                    alert('Ingresa el nombre del ejercicio arriba para registrar.');
+                    return;
+                  }
+                  const newLog = {
+                    id: uid(),
+                    exerciseName: exerciseName.trim(),
+                    weight: parseFloat(lastWeight) || 0,
+                    reps: parseInt(lastReps, 10) || 0,
+                    date: Date.now()
+                  };
+                  setStrengthLogs((prev) => [newLog, ...prev]);
+                  setShowLogSuccess(true);
+                  setTimeout(() => setShowLogSuccess(false), 1500);
+                }}
+                className="btn-primary w-full py-2.5 text-xs font-bold"
+              >
+                Registrar Serie ({exerciseName || 'Sin Nombre'})
+              </button>
             </div>
           </>
         )}

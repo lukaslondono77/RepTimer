@@ -26,6 +26,7 @@ buttons so you can run sets without ever fumbling with the phone.
 - **Fullscreen gym mode** — dark, distraction-free.
 - **Screen wake-lock** — keeps the phone awake during a workout.
 - **Saved routines + workout history** — stored entirely in `localStorage`.
+- **Strength Progression Tracker** — log weight & reps (manually or mid-workout), calculate Estimated One-Rep Max (1RM) using the Epley formula, and view interactive SVG charts showing 1RM, Max Weight, and Volume over time.
 - **PWA** — installable on Android and iPhone, fully offline after install,
   app manifest, service worker, dark theme color.
 - **Background-resilient timing** — the countdown is computed from absolute
@@ -62,6 +63,7 @@ reptimer/
 │  │  ├─ Landing.jsx
 │  │  ├─ Timer.jsx                  # Main workout screen
 │  │  ├─ Routines.jsx
+│  │  ├─ Progress.jsx               # Strength tracking and SVG charts
 │  │  └─ Settings.jsx
 │  ├─ hooks/
 │  │  ├─ useTimer.js                # rAF + timestamp-based countdown
