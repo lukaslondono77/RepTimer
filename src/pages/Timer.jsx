@@ -215,6 +215,14 @@ export default function TimerPage() {
     if (settings.fullscreenOnStart) setFullscreen(true);
   };
 
+  useEffect(() => {
+    if (location.state?.startRestSeconds) {
+      const sec = location.state.startRestSeconds;
+      navigate(location.pathname, { replace: true, state: {} });
+      startRest(sec);
+    }
+  }, [location.state, navigate]);
+
   const startInterval = () => {
     ensureAudio();
     setRound(1);

@@ -7,6 +7,7 @@ const Timer = lazy(() => import('./pages/Timer.jsx'));
 const Routines = lazy(() => import('./pages/Routines.jsx'));
 const Progress = lazy(() => import('./pages/Progress.jsx'));
 const Settings = lazy(() => import('./pages/Settings.jsx'));
+const Coach = lazy(() => import('./pages/Coach.jsx'));
 
 function PageFallback() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/timer" element={<Timer />} />
           <Route path="/routines" element={<Routines />} />
           <Route path="/progress" element={<Progress />} />
+          <Route path="/coach" element={<Coach />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -66,7 +66,7 @@ export default defineConfig({
     port: 4173
   },
   build: {
-    target: 'es2019',
+    target: 'es2022',
     sourcemap: false,
     chunkSizeWarningLimit: 900
   }

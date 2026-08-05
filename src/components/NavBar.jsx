@@ -5,6 +5,7 @@ const items = [
   { to: '/timer', label: 'Timer', icon: TimerIcon },
   { to: '/routines', label: 'Rutinas', icon: ListIcon },
   { to: '/progress', label: 'Progreso', icon: ProgressIcon },
+  { to: '/coach', label: 'Coach', icon: SparklesIcon },
   { to: '/settings', label: 'Ajustes', icon: GearIcon }
 ];
 
@@ -25,7 +26,7 @@ export default function NavBar() {
             to={it.to}
             end={it.to === '/'}
             className={({ isActive }) =>
-              `flex min-w-[52px] flex-col items-center gap-1 rounded-2xl px-2.5 py-2 text-[9px] font-semibold uppercase tracking-wider transition-all ${
+              `flex min-w-[46px] flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[9px] font-semibold uppercase tracking-wider transition-all ${
                 isActive
                   ? 'bg-accent-green/15 text-accent-green'
                   : 'text-white/55 hover:text-white'
@@ -79,6 +80,15 @@ function GearIcon(props) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </svg>
+  );
+}
+
+function SparklesIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+      <path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z" />
     </svg>
   );
 }
